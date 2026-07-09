@@ -1,0 +1,46 @@
+WINDOWS INSTALL — complete process
+==================================
+
+LINUX (you — one machine)
+-------------------------
+  cd agent
+  make live                    ← keep this terminal open (server + ngrok)
+  make package-windows         ← if you changed code; creates dist zip
+
+  Send to each Windows PC:
+    agent/dist/Ruki-Q-Windows.zip   (ONLY this file)
+
+WINDOWS (each PC — one time)
+----------------------------
+  1. Delete ALL old folders (Ruki-Q-Windows, Ruki-Q-Windows (6), …)
+  2. Unzip the NEW zip to e.g. Downloads\Ruki-Q-Windows\
+  3. Open BUILD_ID.txt — must mention "Hidden autostart" / recent date
+  4. Edit configs\config.yaml if ngrok URL changed (base_url …/v1)
+  5. Double-click INSTALL.bat
+  6. Wait for [OK] Agent started hidden (no second terminal)
+  7. Press a key and CLOSE only the installer window
+  8. Task Manager → Details → Ruki-Q-Agent.exe should stay running
+
+  Wrong signs = OLD zip:
+    - Step 2 says "Ruki-Q-Agent.exe -install"
+    - "copy config to ProgramData"
+    - A second black CMD appears — do not use; get new zip
+
+DAILY (automatic)
+-----------------
+  Agent starts hidden when user SIGNS IN to Windows (Task Scheduler).
+  No terminal, no reinstall.
+
+IF AGENT NOT RUNNING
+--------------------
+  Run START-AGENT.bat from the zip folder, OR:
+  "%LOCALAPPDATA%\Ruki-Q\Ruki-Q-Agent.exe" -launch-background -config "%LOCALAPPDATA%\Ruki-Q\config.yaml"
+
+VERIFY
+------
+  schtasks /Query /TN "Ruki-Q-Agent" /V /FO LIST
+  "%LOCALAPPDATA%\Ruki-Q\Ruki-Q-Agent.exe" -status
+  Logs: %LOCALAPPDATA%\Ruki-Q\data\logs\agent.log  (look for "uploaded batch")
+  Dashboard: base_url in config without /v1
+
+See WINDOWS-INSTALL.md for details.

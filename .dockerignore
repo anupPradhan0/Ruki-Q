@@ -1,0 +1,8 @@
+node_modules
+.next
+.env
+.env.local
+.git
+# Not part of the Next.js app / Vercel build — the Go agent is built separately.
+agent
+docker-compose.yml

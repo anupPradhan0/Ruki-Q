@@ -1,0 +1,30 @@
+IMPORTANT — read before install
+================================
+
+1. Delete ALL old folders:
+   Ruki-Q-Windows, Ruki-Q-Windows (6), etc.
+
+2. Use ONLY this zip from Linux:
+   agent/dist/Ruki-Q-Windows.zip
+
+3. On Linux keep running:
+   make live
+
+4. Unzip to a NEW folder, e.g. C:\Users\You\Downloads\Ruki-Q-Windows\
+
+5. Run INSTALL.bat (double-click is OK)
+
+6. Install goes to:
+   %LOCALAPPDATA%\Ruki-Q\
+   (NOT ProgramData — avoids Access Denied)
+
+7. If install says "copy config to ProgramData" you have the OLD zip.
+   Get a fresh Ruki-Q-Windows.zip from the developer.
+
+8. After INSTALL.bat close ONLY the installer window — no second black CMD should stay open.
+
+9. Agent starts automatically every time you SIGN IN (hidden background, Task Scheduler).
+
+10. If a second terminal appears, you have an OLD zip — get a fresh Ruki-Q-Windows.zip.
+
+11. Dashboard: https://isiah-uncommented-subpellucidly.ngrok-free.dev/

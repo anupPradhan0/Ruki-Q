@@ -1,0 +1,5 @@
+Ruki-Q Windows package
+Build: 2026-06-05T04:50:54Z
+INSTALL.bat Step 2 must say Copying files NOT Ruki-Q-Agent.exe -install
+Hidden autostart: powershell in schtasks TR; no schtasks /Run on install
+Slim modules: heartbeat apptimeline browser screenshot systemevents recording

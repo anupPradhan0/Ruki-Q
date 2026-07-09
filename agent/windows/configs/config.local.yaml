@@ -1,0 +1,25 @@
+# Local development — agent sends data to localhost server (cmd/server)
+
+server:
+  base_url: "http://localhost:8080/v1"
+  api_key: ""
+  timeout: 30s
+  retry_max: 3
+
+agent:
+  device_id: ""
+  hostname: ""
+  collection_interval: 1m
+  upload_interval: 1m
+  screenshot_interval: 1m
+  focus_poll_interval: 2s
+  data_dir: "./data/agent"
+
+logging:
+  level: info
+
+features:
+  app: true
+  browser: true
+  screenshot: true
+  system_events: true

@@ -1,0 +1,17 @@
+{
+  "name": "rukiq-dev-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 8085 -H 0.0.0.0",
+    "build": "next build",
+    "start": "next start -p 8085",
+    "test": "node lib/img.test.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.5.1",
+    "mongodb": "^6.9.0",
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

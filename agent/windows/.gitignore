@@ -1,0 +1,16 @@
+bin/ngrok
+data/
+agent-linux
+server
+agent.exe
+config.ngrok.yaml
+.ngrok-url
+# Large binaries (exe still on disk under release/windows/)
+release/windows/Ruki-Q-Agent.exe
+# Windows 7 lane build output (Go 1.20 binary; serve via agent-dist instead)
+release/windows7/
+cmd/agent/resource.syso
+
+# Share zip — visible in IDE
+!dist/
+!dist/Ruki-Q-Windows.zip

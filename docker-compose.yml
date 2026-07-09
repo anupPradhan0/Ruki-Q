@@ -1,0 +1,28 @@
+# `docker compose up` starts MongoDB and the Next.js dashboard together.
+# The dashboard is on http://localhost:8085 ; MongoDB on localhost:27017.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8085:8085"
+    # Cloudinary/agent creds come from .env; MongoDB points at the `mongo` service
+    # here (overrides the localhost value in .env, which is for running outside Docker).
+    env_file:
+      - ./.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: rukiq
+    depends_on:
+      - mongo
+
+volumes:
+  mongo-data:
