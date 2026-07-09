@@ -1,4 +1,35 @@
-node_modules/
-.next/
+# ===== Secrets / env (never commit) =====
 .env
 .env.local
+.env*.local
+
+# ===== Node / Next.js dashboard =====
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Go agent — built binaries & generated files (built locally) =====
+# (agent/windows/.gitignore has the agent-specific rules too.)
+*.exe
+*.syso
+agent/windows/agent-linux
+agent/windows/server
+agent/windows/bin/
+agent/windows/data/
+# ...but DO commit the deployable binary the dashboard serves on Vercel:
+!public/agent.exe
+
+# ===== Logs =====
+*.log
+
+# ===== OS / editor junk =====
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
